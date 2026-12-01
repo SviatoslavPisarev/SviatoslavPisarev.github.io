@@ -66,7 +66,7 @@
   function onReveal(el) {
     el.classList.add("in");
     $$("[data-count]", el).forEach(countUp);
-    var fill = $("#share-fill", el); if (fill) fill.style.width = "87%";
+    var fill = $("#share-fill", el), ls = CFG.labSiteStats; if (fill && ls) fill.style.width = Math.round(ls.commits / ls.totalCommits * 100) + "%";
   }
   if ("IntersectionObserver" in window && !reduce) {
     var rObs = new IntersectionObserver(function (es) {

@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261130">
 <script>
   // Apply the saved or system theme before the page paints
   (function () {
@@ -188,7 +188,7 @@
             <div class="mini">
               <span class="ico c1"><svg><use href="#i-magnet"/></svg></span>
               <h4>Magnetic remodeling of the tumor matrix</h4>
-              <p>Using iron oxide nanocages driven by an alternating magnetic field to rearrange collagen in hydrogels, imaged by confocal reflectance microscopy.</p>
+              <p>Using iron oxide nanocages driven by an alternating magnetic field to rearrange collagen in hydrogels, imaged by confocal reflectance microscopy and measured with <a href="#collagen-analyzer">my analysis app</a>.</p>
             </div>
             <div class="mini">
               <span class="ico c2"><svg><use href="#i-chip"/></svg></span>
@@ -237,14 +237,51 @@
     <section class="block" id="code">
       <div class="sec-head reveal">
         <div><p class="kicker">03 / Code &amp; projects</p><h2>Things I've built</h2></div>
-        <p>Scientific scripts for structure analysis and nanoparticle modeling, plus websites for my lab and my courses.</p>
+        <p>Scientific software for my own experiments, research scripts, and the Matsui Lab website.</p>
       </div>
+
+      <article class="card feature reveal" id="collagen-analyzer">
+        <div class="feature-text">
+          <div class="repo-head">
+            <div>
+              <p class="kicker" style="margin-bottom:.3rem">Featured · Desktop app · Python</p>
+              <h3>Collagen Reflectance Analyzer</h3>
+            </div>
+            <div class="links">
+              <a class="icon-btn" href="https://github.com/SviatoslavPisarev/CollagenAnalyzer" target="_blank" rel="noopener" aria-label="View the repository on GitHub" title="Repository"><svg><use href="#i-github"/></svg></a>
+            </div>
+          </div>
+          <p class="feature-lede">A Mac and Windows app I use in my own research. It measures the structure of collagen hydrogels in confocal reflectance images and compares gels before and after alternating-magnetic-field treatment.</p>
+          <ul class="feature-list">
+            <li>Fiber density, pore size, fiber thickness and length, alignment and patchiness, read from Nikon <code>.nd2</code> or <code>.tif</code> stacks</li>
+            <li>Sham controls and statistics with the gel as the replicate, plus before/after image registration and local change maps</li>
+            <li>Quality checks, a trainable fiber model, pattern clustering, and an experiment planner based on Gaussian-process models</li>
+            <li>Publication-ready figures and spreadsheets, with a user manual inside the app</li>
+          </ul>
+          <div class="kv">
+            <div><b>v1.2</b><span>latest release</span></div>
+            <div><b data-count="14733">14,733</b><span>lines of Python</span></div>
+            <div><b data-count="38">38</b><span>automated tests</span></div>
+            <div><b data-count="3">3</b><span>app builds: Mac and Windows</span></div>
+          </div>
+          <ul class="chips"><li>PySide6 (Qt)</li><li>NumPy / SciPy</li><li>scikit-image</li><li>scikit-learn</li><li>pandas</li><li>Matplotlib</li><li>GitHub Actions</li><li>MIT License</li></ul>
+          <div class="cta" style="margin-top:1.2rem">
+            <a class="btn primary" href="https://github.com/SviatoslavPisarev/CollagenAnalyzer/releases" target="_blank" rel="noopener"><svg><use href="#i-ext"/></svg>Download</a>
+            <a class="btn" href="https://github.com/SviatoslavPisarev/CollagenAnalyzer" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>Source code</a>
+          </div>
+          <p class="feature-note">Built with Claude, Anthropic's AI assistant, from my requirements, design choices and feedback.</p>
+        </div>
+        <figure class="feature-shot">
+          <img src="assets/img/collagen-analyzer.jpg" width="1360" height="880" loading="lazy" alt="Screenshot of the Collagen Reflectance Analyzer's Results and plots page: a sidebar with the app's sections, a list of before- and after-AMF files, and bar charts of pore size for each sample.">
+          <figcaption>Results &amp; plots page, comparing pore size before and after AMF for each gel.</figcaption>
+        </figure>
+      </article>
 
       <div class="code-grid">
         <div class="card reveal" id="labsite">
           <div class="repo-head">
             <div>
-              <p class="kicker" style="margin-bottom:.3rem">Featured · Web</p>
+              <p class="kicker" style="margin-bottom:.3rem">Web</p>
               <h3>The Matsui Lab website</h3>
             </div>
             <div class="links">
@@ -254,21 +291,21 @@
           </div>
           <p style="margin:.7rem 0 0;color:var(--muted);font-size:1rem">Designed and built the lab's public site: research, team pages for every member, publications and contact, hosted on GitHub Pages.</p>
           <div class="kv">
-            <div><b data-count="67">67</b><span>commits by me</span></div>
-            <div><b class="plus">+<span data-count="7261">7,261</span></b><span>lines added</span></div>
-            <div><b class="minus">−<span data-count="4983">4,983</span></b><span>lines removed</span></div>
+            <div><b data-count="75">75</b><span>commits by me</span></div>
+            <div><b class="plus">+<span data-count="7540">7,540</span></b><span>lines added</span></div>
+            <div><b class="minus">−<span data-count="5093">5,093</span></b><span>lines removed</span></div>
             <div><b data-count="21">21</b><span>HTML pages</span></div>
           </div>
           <div class="bars-wrap">
-            <svg class="bars" id="lab-bars" viewBox="0 0 600 90" preserveAspectRatio="none" role="img" aria-label="Commits per day, October 20 to November 22, 2026"></svg>
-            <div class="bars-cap"><span>Oct 20</span><span>commits per day</span><span>Nov 22</span></div>
+            <svg class="bars" id="lab-bars" viewBox="0 0 600 90" preserveAspectRatio="none" role="img" aria-label="Commits per day, October 20 to November 30, 2026"></svg>
+            <div class="bars-cap"><span>Oct 20</span><span>commits per day</span><span>Nov 30</span></div>
           </div>
           <div class="share">
-            <div class="share-bar"><i id="share-fill" style="--w:87%"></i></div>
-            <div class="share-cap">I authored <b>87%</b> of the repository's 77 commits.</div>
+            <div class="share-bar"><i id="share-fill"></i></div>
+            <div class="share-cap">I authored <b>88%</b> of the repository's 85 commits.</div>
           </div>
           <p class="kicker" style="margin:1.4rem 0 .2rem">What's inside</p>
-          <ul class="chips"><li>Home</li><li>Research</li><li>Team</li><li>Member profiles</li><li>Publications</li><li>Contact</li><li>Custom 404</li><li>SEO sitemap</li></ul>
+          <ul class="chips"><li>Home</li><li>Research</li><li>Team</li><li>Member profiles</li><li>Publications</li><li>Contact</li><li>Night mode</li><li>Custom 404</li><li>SEO sitemap</li></ul>
         </div>
 
         <div class="card reveal">
@@ -395,7 +432,7 @@
         <div class="card reveal">
           <h3><svg><use href="#i-code"/></svg>Computational &amp; software</h3>
           <ul class="chips">
-            <li>Python</li><li>R</li><li>Unix/Linux scripting</li><li>Git &amp; GitHub</li><li>HTML/CSS/JS</li>
+            <li>Python</li><li>NumPy / SciPy / pandas</li><li>scikit-image</li><li>scikit-learn</li><li>PySide6 (Qt) desktop apps</li><li>R</li><li>Unix/Linux scripting</li><li>Git, GitHub &amp; GitHub Actions</li><li>HTML/CSS/JS</li>
             <li>PyMOL / VMD</li><li>TOPAS</li><li>VESTA</li><li>PowderCell</li><li>Match!</li><li>Pearson's Crystal Data</li><li>Microsoft Office</li>
           </ul>
         </div>
@@ -428,6 +465,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> Sviatoslav Pisarev · New York, NY</span>
+    <span>Built with <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> · <a href="https://github.com/SviatoslavPisarev/SviatoslavPisarev.github.io" target="_blank" rel="noopener">Source on GitHub</a></span>
   </div>
 </footer>
 
@@ -445,8 +483,8 @@
   </div>
 </dialog>
 
-<script src="assets/js/config.js"></script>
-<script src="assets/js/journey.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/config.js?v=20261130"></script>
+<script src="assets/js/journey.js?v=20261130"></script>
+<script src="assets/js/main.js?v=20261130"></script>
 </body>
 </html>

@@ -27,19 +27,19 @@ window.SITE_CONFIG = {
   },
 
   /* Commit history of the Matsui Lab website (TheMatsuiLab/TheMatsuiLab.github.io),
-     counted from the repository's git log on Nov 22, 2026. */
+     counted from the repository's git history on Nov 30, 2026. */
   labSiteStats: {
     repo: "https://github.com/TheMatsuiLab/TheMatsuiLab.github.io",
-    commits: 67,
-    totalCommits: 77,
-    added: 7261,
-    removed: 4983,
+    commits: 75,
+    totalCommits: 85,
+    added: 7540,
+    removed: 5093,
     pages: 21,
     byDay: {
-      "2026-10-23": 24, "2026-10-24": 6, "2026-11-11": 13,
-      "2026-11-16": 2, "2026-11-17": 10, "2026-11-19": 12
+      "2026-10-23": 24, "2026-10-24": 6, "2026-11-11": 13, "2026-11-16": 2,
+      "2026-11-17": 10, "2026-11-19": 12, "2026-11-22": 6, "2026-11-23": 1, "2026-11-25": 1
     },
     start: "2026-10-20",
-    end: "2026-11-22"
+    end: "2026-11-30"
   }
 };
