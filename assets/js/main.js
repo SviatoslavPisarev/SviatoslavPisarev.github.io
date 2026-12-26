@@ -7,8 +7,6 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
-  function cacheGet(k) { try { var o = JSON.parse(sessionStorage.getItem(k)); return o && Date.now() - o.t < 30 * 60 * 1000 ? o.v : null; } catch (e) { return null; } }
-  function cacheSet(k, v) { try { sessionStorage.setItem(k, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {} }
   function fmt(n) { return Number(n).toLocaleString("en-US"); }
 
   /* ---------- Year ---------- */
@@ -64,15 +62,19 @@
 
   /* ---------- Reveal on scroll ---------- */
   function onReveal(el) {
-    el.classList.add("in");
+    el.classList.remove("wait");
     $$("[data-count]", el).forEach(countUp);
-    var fill = $("#share-fill", el), ls = CFG.labSiteStats; if (fill && ls) fill.style.width = Math.round(ls.commits / ls.totalCommits * 100) + "%";
   }
+  /* Content is visible by default. Only what is still below the screen is hidden here, so the page stays readable if
+     this script never runs. */
   if ("IntersectionObserver" in window && !reduce) {
     var rObs = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { onReveal(e.target); rObs.unobserve(e.target); } });
     }, { threshold: 0.12 });
-    $$(".reveal").forEach(function (el) { rObs.observe(el); });
+    $$(".reveal").forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) { onReveal(el); return; }
+      el.classList.add("wait"); rObs.observe(el);
+    });
   } else {
     $$(".reveal").forEach(onReveal);
   }
@@ -86,32 +88,12 @@
   ["linkedin", "lab", "gcProfile", "orcid", "scholar"].forEach(function (k) { if (k in LINKS) setLink(k, LINKS[k]); });
   if (LINKS.cv) { var cv = $("#cv-btn"); cv.href = LINKS.cv; cv.hidden = false; }
 
-  /* ---------- Lab-site commit bars ---------- */
-  (function () {
-    var s = CFG.labSiteStats, svg = $("#lab-bars");
-    if (!s || !svg) return;
-    var NS = "http://www.w3.org/2000/svg";
-    var d0 = new Date(s.start + "T12:00:00"), d1 = new Date(s.end + "T12:00:00");
-    var days = Math.round((d1 - d0) / 864e5) + 1, max = 0, k;
-    for (k in s.byDay) max = Math.max(max, s.byDay[k]);
-    var W = 600, H = 90, gap = 3, bw = (W - gap * (days - 1)) / days;
-    for (var i = 0; i < days; i++) {
-      var d = new Date(d0.getTime() + i * 864e5), key = d.toISOString().slice(0, 10), n = s.byDay[key] || 0;
-      var h = n ? Math.max(6, (n / max) * (H - 6)) : 3;
-      var r = document.createElementNS(NS, "rect");
-      r.setAttribute("x", (i * (bw + gap)).toFixed(2)); r.setAttribute("y", (H - h).toFixed(2));
-      r.setAttribute("width", bw.toFixed(2)); r.setAttribute("height", h.toFixed(2)); r.setAttribute("rx", 2);
-      if (!n) r.setAttribute("class", "zero");
-      var tt = document.createElementNS(NS, "title");
-      tt.textContent = d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) + ": " + n + " commit" + (n === 1 ? "" : "s");
-      r.appendChild(tt); svg.appendChild(r);
-    }
-  })();
-
   /* ---------- Poster viewer ---------- */
   (function () {
     var dlg = $("#poster-dialog"), scroll = $("#poster-scroll"), zoom = $("#poster-zoom"), big = $("#poster-big");
-    $("#poster-open").addEventListener("click", function () {
+    $("#poster-open").addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // let the browser open a new tab or window
+      e.preventDefault();
       if (!big.src) big.src = "assets/img/poster-rereir2ge4.jpg";
       scroll.classList.remove("zoomed"); zoom.textContent = "Zoom in";
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
